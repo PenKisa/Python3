@@ -4,3 +4,4 @@ git commit -m "<комментарий>" - зафиксировать измен
 git branch -M main - переключиться на ветку
 git remote add origin https://github.com/PenKisa/Python3.git - связать репозитории гита и гитхаба
 git push -u origin main - отправить с компа на гитхаб все версии
+git pull - получить с гитхаба на комп все версии
