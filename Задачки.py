@@ -3,7 +3,7 @@ b = 1
 space = a - 1
 space1 = 0
 
-for x in range(0, (a + space)) :
+for x in range(0, (a * 2)) :
     if space >= 0 :
         print(" " * space + "*" * b)
         b += 2
