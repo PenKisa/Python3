@@ -1,14 +1,14 @@
 a = int(input(">>>"))
 b = 1
-space = a - 1
+space = a // 2
 space1 = 0
-
-for x in range(0, (a * 2)) :
-    if space >= 0 :
-        print(" " * space + "*" * b)
+print(" " * space + "*" * b)
+for x in range(0, a) :
+    if space > 0 :
         b += 2
         space -= 1
-    if space == 0 :
-        print(" " * space1 + "*" * b)
-        space1 += 1
+        print(" " * space + "*" * b)
+    elif space <= 0 :
         b -= 2
+        space1 += 1
+        print(" " * space1 + "*" * b)
