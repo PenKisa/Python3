@@ -20,7 +20,7 @@ Session = sessionmaker(bind= engine)
 sus = Session()
 
 
-NewNya = Nya(id = 0, nickname = f"Guest228")
+NewNya = Nya(NyaUser = 1)
 
 sus.merge(NewNya)
 sus.commit()
