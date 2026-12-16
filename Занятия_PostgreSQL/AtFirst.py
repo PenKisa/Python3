@@ -13,6 +13,9 @@ class StiamUser(Base) :
     hours = Column(Integer, default = 0)
     achivements = Column(Integer, default= 1)
 
+
+
+
 Base.metadata.create_all(engine)
 Session = sessionmaker(bind= engine)
 
