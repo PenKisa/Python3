@@ -34,7 +34,8 @@ firstUser = qwery.first()
 AllUsers = qwery.all()
 countUsers = qwery.count()
 
-print(f"first: {firstUser},all: {AllUsers},count: {countUsers}")
+for x in AllUsers :
+    print(x.id, x.nickname)
 
 
 UPDQwery = sus.query(StiamUser).filter(StiamUser.id == 52).update({"nickname" : "да здраствует санкт-петербург и это город наш!!!!"})
@@ -43,8 +44,15 @@ sus.commit()
 DELqwery = sus.query(StiamUser).filter(StiamUser.id == 666).delete()
 sus.commit()
 
+qwery = sus.query(StiamUser).filter(StiamUser.id > 1000)
+firstUser = qwery.first()
+AllUsers = qwery.all()
+countUsers = qwery.count()
 
-print(f"first: {firstUser},all: {AllUsers},count: {countUsers}")
+for x in AllUsers :
+    print(x.id, x.nickname)
+
+print(f"first: {firstUser},count: {countUsers}")
 
 
 sus.close()
