@@ -2,6 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base
 from sqlalchemy import Column, Integer, String, Float, DateTime
 from sqlalchemy.orm import sessionmaker
+import faker
 
 engine = create_engine("postgresql+psycopg2://postgres:qwerty@localhost/postgres")
 Base = declarative_base()
@@ -21,10 +22,29 @@ Session = sessionmaker(bind= engine)
 
 sus = Session()
 
+fake = faker.Faker("RU_ru")
+#for i in range(3000) :
+    #NewUser = StiamUser(id = i, nickname = f"{fake.user_name()}")
+    #sus.merge(NewUser)
+#sus.commit
 
-NewUser = StiamUser(id = 0, nickname = f"Guest228")
 
-sus.merge(NewUser)
+qwery = sus.query(StiamUser).filter(StiamUser.id > 1000)
+firstUser = qwery.first()
+AllUsers = qwery.all()
+countUsers = qwery.count()
+
+print(f"first: {firstUser},all: {AllUsers},count: {countUsers}")
+
+
+UPDQwery = sus.query(StiamUser).filter(StiamUser.id == 52).update({"nickname" : "да здраствует санкт-петербург и это город наш!!!!"})
 sus.commit()
+
+DELqwery = sus.query(StiamUser).filter(StiamUser.id == 666).delete()
+sus.commit()
+
+
+print(f"first: {firstUser},all: {AllUsers},count: {countUsers}")
+
 
 sus.close()
