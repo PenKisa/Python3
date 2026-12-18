@@ -29,7 +29,7 @@ fake = faker.Faker("RU_ru")
 #sus.commit
 
 
-qwery = sus.query(StiamUser).filter(StiamUser.id > 1000)
+qwery = sus.query(StiamUser).filter(StiamUser.id < 1000)
 firstUser = qwery.first()
 AllUsers = qwery.all()
 countUsers = qwery.count()
@@ -44,7 +44,7 @@ sus.commit()
 DELqwery = sus.query(StiamUser).filter(StiamUser.id == 666).delete()
 sus.commit()
 
-qwery = sus.query(StiamUser).filter(StiamUser.id > 1000)
+qwery = sus.query(StiamUser).filter(StiamUser.id < 1000)
 firstUser = qwery.first()
 AllUsers = qwery.all()
 countUsers = qwery.count()
